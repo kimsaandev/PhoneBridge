@@ -1,0 +1,19 @@
+bin/
+obj/
+dist/
+artifacts/
+publish/
+.vs/
+*.user
+*.suo
+*.pdb
+*.zip
+
+# Local credentials, preferences and test output
+data/
+pairing-key.txt
+.env
+.env.*
+*.pfx
+*.key
+test-result.txt

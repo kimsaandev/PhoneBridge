@@ -1,0 +1,29 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build PhoneBridge.csproj -c Release
+      - name: Run loopback tests without launching the tray app
+        shell: pwsh
+        run: |
+          dotnet .\bin\Release\net10.0-windows\PhoneBridge.dll --self-test
+          $code = $LASTEXITCODE
+          $result = Get-Content -LiteralPath test-result.txt -Raw -ErrorAction Stop
+          Write-Output $result
+          if ($code -ne 0 -or $result -notmatch '^PASS\b') { throw 'Self-test failed' }
