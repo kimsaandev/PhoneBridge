@@ -59,7 +59,7 @@ try {
             Copy-Item -Destination $notices
     }
 
-    foreach ($file in 'README.md','README.ko.md','Enable-Firewall.ps1') {
+    foreach ($file in 'LICENSE', 'README.md','README.ko.md','Enable-Firewall.ps1') {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $app
     }
     $docs = New-Item -Path (Join-Path $app 'docs') -ItemType Directory

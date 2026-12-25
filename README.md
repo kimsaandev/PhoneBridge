@@ -82,3 +82,7 @@ Get-Content .\test-result.txt
 The self-test uses real loopback HTTP requests with a simulated sender and destination. It checks authentication, input validation, Unicode, link dispatch and live language changes without opening a browser or changing the clipboard.
 
 Run `dotnet run --project PhoneBridge.csproj` to start the receiver. Run `.\Package.ps1` to create the self-contained Windows x64 ZIP under `dist/`. Packaging uses a fresh directory and includes .NET runtime notices in `licenses/`.
+
+## License
+
+Phone Bridge is licensed under the [MIT License](LICENSE). Third-party components retain their own licenses. The Windows ZIP includes .NET notices in `licenses/`.
